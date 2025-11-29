@@ -1,0 +1,37 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__
+*.pyc
+*.pyo
+*.egg-info
+.eggs
+*.egg
+.venv
+venv
+env
+
+# IDE
+.idea
+.vscode
+*.swp
+
+# Build artifacts
+dist
+build
+
+# Local checkpoints (downloaded during build)
+checkpoints/
+
+# Outputs
+*.mp4
+outputs/
+
+# Research/docs (not needed in container)
+thoughts/
+.claude/
+
+# Deepspeed configs (not used for inference)
+deepspeed_config/

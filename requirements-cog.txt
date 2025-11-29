@@ -1,0 +1,17 @@
+torch==2.4.0
+torchvision==0.19.0
+cupy-cuda12x
+transformers>=4.40.0
+controlnet-aux==0.0.7
+imageio
+imageio-ffmpeg
+safetensors
+einops
+sentencepiece
+protobuf
+modelscope
+ftfy
+pynvml
+pandas
+accelerate
+huggingface_hub

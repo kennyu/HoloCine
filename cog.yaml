@@ -1,0 +1,25 @@
+build:
+  gpu: true
+  cuda: "12.8"
+  python_version: "3.10"
+
+  system_packages:
+    - "ffmpeg"
+    - "git"
+    - "libgl1-mesa-glx"
+    - "libglib2.0-0"
+    - "wget"
+
+  python_requirements: "requirements-cog.txt"
+
+  run:
+    # Cache models first (before heavy library builds)
+    - "pip install huggingface_hub"
+    - "python scripts/download_models.py"
+    # Install FlashAttention 3 (requires Hopper GPUs like H100, CUDA 12.3+)
+    - "pip install flash-attn>=2.6.3 --no-build-isolation"
+    # Install the diffsynth package
+    - "pip install -e ."
+
+predict: "predict.py:Predictor"
+image: "holocine:latest"
